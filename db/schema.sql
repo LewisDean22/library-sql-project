@@ -88,3 +88,17 @@ CREATE TABLE book_genres (
     FOREIGN KEY (book_id) REFERENCES books(book_id),
     FOREIGN KEY (genre_id) REFERENCES genres(genre_id)
 );
+
+---------------------------------------
+
+CREATE TRIGGER stop_dob_update
+BEFORE UPDATE OF date_of_birth ON members
+BEGIN
+    SELECT RAISE(ABORT, 'date_of_birth cannot be modified');
+END;
+
+CREATE TRIGGER stop_membership_start_date_update
+BEFORE UPDATE OF membership_start_date ON members
+BEGIN
+    SELECT RAISE(ABORT, 'membership_start_date cannot be modified');
+END;

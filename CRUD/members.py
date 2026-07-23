@@ -56,8 +56,6 @@ def update_member(conn: sqlite3.Connection, member_id: int, member: MemberData) 
             raise ValueError("At least one field needs updating "
                              "(name, email_address)")
 
-    # TODO - how to make it so DOB and start date are immutable for a record?
-
     fields = get_fields(member)
     set_condition = ", ".join(f"{col} = ?" for col in fields.keys())
     try:
