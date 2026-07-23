@@ -1,14 +1,11 @@
 """
-CRUD TODO
-- Omit genre CRUD for now
-- Author CRUD needed if book CRUD in use
-- Loans/fines CRUD will require interesting SQL
+TODO: Loans/fines CRUD will require interesting SQL
 """
 import sqlite3
 import os
-from CRUD.members import add_member, update_member
-from CRUD.books import add_book_record
 from datetime import date
+from CRUD import *
+from models import *
 # from CRUD.query_practice import *
 
 
@@ -25,19 +22,26 @@ def establish_db_connection(db_filename: str,
             conn.executescript(f.read())
         with open("db/seed.sql") as f:
             conn.executescript(f.read())
-
     return conn
 
 
 def main() -> None:
     conn = establish_db_connection("db/library.db", rebuild=True)
     try:
-        add_member(conn, "Daisy", "daisy@yahoo.com", date(2015, 12, 15))
-        update_member(conn, 7, email_address="daisy2@yahoo.com")
-        # delete_member(conn, 7)
-        add_book_record(conn, "An Inspector Calls", "English", False)
+        add_member(conn, MemberData("Daisy", "daisy@yahoo.com", date(2015, 12, 15)))
+
+        print(get_book(conn, 1))
+
+        add_book(
+            conn,
+            BookData("Harry Potter and the Philosopher Stone", "English",
+                     100, False),
+            authors = "JK Rowling",
+            genres = GenreData("Fantasy", parent_genre_id=1) # FICTION PARENT GENRE
+        )
+
     except Exception as e:
-        print(e)
+        print(f"Error: {e}")
     finally:
         conn.close()
 

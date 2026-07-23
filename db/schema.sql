@@ -16,9 +16,9 @@ CREATE TABLE books (
     isbn TEXT UNIQUE CHECK (LENGTH(isbn) IN (10, 13)),
     title TEXT NOT NULL,
     language TEXT NOT NULL,
+    page_count INTEGER NOT NULL CHECK (page_count BETWEEN 1 AND 5000),
     is_high_demand BOOLEAN NOT NULL DEFAULT 0,
     stock_count INTEGER NOT NULL DEFAULT 0, -- over-normalised if in its own table (direct property of book)
-    page_count INTEGER CHECK (page_count BETWEEN 1 AND 5000),
     synopsis TEXT CHECK (LENGTH(synopsis) <= 1000), -- character limit imposed
     publisher TEXT -- not publisher ID since no extra data about the publisher being stored
 );
@@ -40,8 +40,8 @@ CREATE TABLE members (
     member_id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
     email_address TEXT UNIQUE NOT NULL, -- regex validation can be done in application code
-    membership_start_date DATE NOT NULL DEFAULT CURRENT_DATE,
-    date_of_birth DATE NOT NULL
+    date_of_birth DATE NOT NULL,
+    membership_start_date DATE NOT NULL DEFAULT CURRENT_DATE
 );
 
 CREATE TABLE loans (
